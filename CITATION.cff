@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the matched study and retain the NHS England credit in README.md."
+type: dataset
+authors:
+  - name: "Emble Labs"
+title: "GP missed calls in England, September and October 2026"
+version: "1"
+date-released: 2026-12-13
+url: "https://emblelabs.com/tools/gp-phone-access#missed-calls-study"
