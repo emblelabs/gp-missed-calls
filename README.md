@@ -4,6 +4,14 @@
 
 [Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
 
+## Compare your ICB with the other 35 areas
+
+[View the chart and all 36 areas](gp-missed-call-rates.ipynb) · [Open the notebook in Google Colab](https://colab.research.google.com/github/emblelabs/gp-missed-calls/blob/main/gp-missed-call-rates.ipynb)
+
+The share of inbound calls missed fell by 1.97 percentage points in Birmingham and Solihull and 1.96 points in Somerset. These were the two largest drops in the sample. At practice level the picture differed. The missed-call rate rose at 64 of 138 practices in Birmingham and Solihull (46.4%) and at 15 of 50 in Somerset (30.0%).
+
+Across England, 22 of the 36 areas had rises at two in five or more matched practices. To check your area, find its code in section 5 of the notebook and enter it in section 3. The saved outputs are readable without running the code. The comparison uses only the 44-row aggregate file.
+
 ## Quick check
 
 Run `python3 verify.py` with Python 3.9 or later to reconcile the supplied CSV without connecting to the internet. For the original spreadsheets and full rebuild see the steps below.
