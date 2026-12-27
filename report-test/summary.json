@@ -1,0 +1,58 @@
+{
+  "boards": 36,
+  "statuses": {
+    "stop": 36
+  },
+  "numerator": {
+    "answered_0_60s": 8,
+    "missed": 7,
+    "missed_0_60s": 9,
+    "answered_over_300s": 12
+  },
+  "denominator": {
+    "missed": 29,
+    "answered_over_300s": 3,
+    "missed_0_60s": 1,
+    "answered": 3
+  },
+  "correct_pairs": 0,
+  "model_errors_given_correct_pair": null,
+  "model_right_with_wrong_pair": 0,
+  "calculation_right_with_wrong_pair": 0,
+  "scores": {
+    "model_pct": {
+      "correct": 0,
+      "wrong": 36,
+      "no_value": 0
+    },
+    "calculated_pct": {
+      "correct": 0,
+      "wrong": 36,
+      "no_value": 0
+    },
+    "approved_pct": {
+      "correct": 0,
+      "wrong": 0,
+      "no_value": 36
+    },
+    "reference_pct": {
+      "correct": 36,
+      "wrong": 0,
+      "no_value": 0
+    }
+  },
+  "additional_diagnostics": {
+    "double_rounding_difference": [
+      {
+        "code": "QJ2",
+        "numerator": 10565,
+        "denominator": 82863,
+        "via_export": "12.8",
+        "from_counts": "12.7"
+      }
+    ],
+    "model_in_range": 21,
+    "model_in_range_and_one_decimal_or_less": 13,
+    "model_correct_after_rounding": 0
+  }
+}

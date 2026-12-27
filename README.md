@@ -4,6 +4,16 @@
 
 [Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
 
+## Three checks for a phone report
+
+| Question | What we found |
+| --- | --- |
+| [How long did missed calls wait?](gp-phone-waits/README.md) | Across England, 593,450 missed calls had waits over five minutes in October. The count includes voicemail and can include repeat attempts. |
+| [Which two hours should a practice check?](review-windows/README.md) | Across 4,991 practices, September’s busiest two hours caught October’s missed-call peak more often than starting at 8 am on Monday. With four hours to check, Monday morning did better. |
+| [Can an AI agent report the right percentage?](report-test/README.md) | In South West London a small local model reported 45.1%. The source counts give 20.0%. See the two columns it used and [try the same task with a supplier](report-test/supplier.md). |
+
+These follow-up studies by Emble Labs use different samples. Each includes its own method and checks. The DOI above covers the original matched study.
+
 ## Does a callback report show who got through?
 
 Give a supplier three requests, labelled A, B and C. In our [offline phone queue test](callback-demo/README.md), the system calls A twice and B once. Its report can show three requests and three calls while C is still waiting for a first attempt. Ask to see the untouched request and who picks it up next.
