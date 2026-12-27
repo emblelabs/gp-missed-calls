@@ -1,0 +1,5 @@
+scope,rows,inbound,answered,ended_in_menu,callbacks_requested,missed,exact_rows,rows_above,excess,rows_below,shortfall,net_difference,sum_absolute_differences
+England,5098,32820183,18140267,8489050,2537289,3654786,4983,106,1662,9,453,1209,2115
+England practice code,5004,30721961,17060363,7879365,2361300,3422108,4891,104,1628,9,453,1175,2081
+England Unassigned,94,2098222,1079904,609685,175989,232678,92,2,34,0,0,34,34
+North East and North Cumbria,270,2051215,1191492,464831,125050,269898,253,15,173,2,117,56,290

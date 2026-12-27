@@ -10,6 +10,7 @@
 | --- | --- |
 | [How long did missed calls wait?](gp-phone-waits/README.md) | Across England, 593,450 missed calls had waits over five minutes in October. The count includes voicemail and can include repeat attempts. |
 | [Which two hours should a practice check?](review-windows/README.md) | Across 4,991 practices, September’s busiest two hours caught October’s missed-call peak more often than starting at 8 am on Monday. With four hours to check, Monday morning did better. |
+| [Do the call outcomes add up?](reconcile/README.md) | One area had 56 more outcomes than inbound calls. Two rows were short by 117 while 15 others were over by 173. Give a reporting agent [three batches](reconcile/batches.csv) to see what it flags. |
 | [Can an AI agent report the right percentage?](report-test/README.md) | In South West London a small local model reported 45.1%. The source counts give 20.0%. See the two columns it used and [try the same task with a supplier](report-test/supplier.md). |
 
 These follow-up studies by Emble Labs use different samples. Each includes its own method and checks. The DOI above covers the original matched study.
