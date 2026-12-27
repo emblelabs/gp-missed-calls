@@ -4,10 +4,11 @@
 
 [Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
 
-## Three checks for a phone report
+## Checks for a GP phone report
 
 | Question | What we found |
 | --- | --- |
+| [Do phone and online requests peak together?](phone-and-online/README.md) | At 2,749 practices they did. At 1,710 of those, missed calls peaked at another time. Try the [blank spreadsheet](phone-and-online/gp-peak-planner.xlsx) or give a reporting agent [a five-minute test](phone-and-online/supplier.md). |
 | [How long did missed calls wait?](gp-phone-waits/README.md) | Across England, 593,450 missed calls had waits over five minutes in October. The count includes voicemail and can include repeat attempts. |
 | [Which two hours should a practice check?](review-windows/README.md) | Across 4,991 practices, September’s busiest two hours caught October’s missed-call peak more often than starting at 8 am on Monday. With four hours to check, Monday morning did better. |
 | [Do the call outcomes add up?](reconcile/README.md) | One area had 56 more outcomes than inbound calls. Two rows were short by 117 while 15 others were over by 173. Give a reporting agent [three batches](reconcile/batches.csv) to see what it flags. |

@@ -1,0 +1,5 @@
+scope,practices,calls_online,calls_missed,online_missed,triple,monday_calls_online,shared_peak_missed_elsewhere
+main,4907,2749,1949,1205,1039,2695,1710
+unique_peaks,4368,2459,1716,1048,928,2419,1531
+activity_all_22_weekdays,3834,2337,1486,955,849,2304,1488
+exclude_four_partial_suppliers,4284,2455,1684,1065,923,2410,1532
