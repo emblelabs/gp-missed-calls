@@ -4,6 +4,8 @@ An Emble Labs simulation of GP practice call handling. The six calls are fiction
 
 [Change the arrival times in a notebook](phone-queue.ipynb) · [Compare one and two receptionists](https://emblelabs.com/clinic-phone-agent?utm_source=github&utm_medium=referral#gp-call-handling) · [Inspect the call log](example_calls.csv)
 
+[Compare two supplier quotes with extra reception cover](costs.md) using the six calls that arrive at 08:00. You can open the [Excel workbook](https://raw.githubusercontent.com/emblelabs/gp-missed-calls/main/phone-queue/gp-call-handling-costs.xlsx) offline.
+
 A receptionist takes six calls, each lasting five minutes. Three people ring at 08:00. The first three conversations end by 08:15, leaving ten minutes free. The next three call at 08:25. At 08:30 one is talking and another is still waiting.
 
 The shift had exactly 30 minutes of work. Ten minutes of it had to happen after 08:30. A second receptionist gets the last caller through at 08:30, but that conversation still runs to 08:35.
