@@ -17,6 +17,35 @@ Start with the [two-page brief](emble-labs-gp-missed-calls.pdf). The [CSV](gp-mi
 * The rate_up, rate_down and rate_equal columns count practices by direction of change, comparing integer cross-products to avoid rounding. Count_down is the number reporting fewer missed calls. The final two columns count practices whose raw count moved in the opposite direction from their rate.
 * Across the matched cohort, September had 3,689,015 missed calls out of 31,505,346 inbound. October had 3,413,759 out of 30,649,135. Dividing after pooling produces 11.71% and 11.14% respectively.
 
+## When fewer missed calls mean a higher missed-call rate
+
+In **476 of 4,992 practices (9.5%)**, the count and rate moved in opposite directions between September and October. At 315 practices, missed calls fell in number but rose as a share of incoming calls. At 161 practices, the count rose and the share fell. All 36 ICB areas included at least one practice in the first group.
+
+To check this with the [aggregate CSV](gp-missed-calls.csv), run the following from the repository folder. The two groups cannot overlap. Summing just the ICB rows avoids counting the same practices again in the England and regional totals.
+
+```python
+import csv
+
+with open("gp-missed-calls.csv", encoding="utf-8", newline="") as source:
+    areas = [row for row in csv.DictReader(source) if row["level"] == "ICB"]
+
+fewer = [int(row["count_down_rate_up"]) for row in areas]
+more = [int(row["count_up_rate_down"]) for row in areas]
+total = sum(int(row["practices"]) for row in areas)
+print(sum(fewer), sum(more), total)            # 315 161 4992
+print(f"{(sum(fewer) + sum(more)) / total:.1%}")  # 9.5%
+print(sum(n > 0 for n in fewer), len(areas))  # 36 36
+```
+
+**What would this look like on a reception desk?** Try two fictional half-hours in the [missed-call calculator](https://emblelabs.com/guides/clinic-missed-call-callbacks#call-window).
+
+| Half-hour | Incoming attempts | Hung up in queue | Rang out | Combined share |
+| --- | ---: | ---: | ---: | ---: |
+| Before | 40 | 6 | 3 | 9 of 40 (22.5%) |
+| After | 32 | 5 | 3 | 8 of 32 (25.0%) |
+
+The second shift had one fewer hang-up. The incoming total fell faster, so the share rose by 2.5 percentage points. This local measure excludes voicemail from the numerator. NHS England includes it in the monthly measure above. For a staffing decision, [check the busiest half-hour](https://emblelabs.com/guides/clinic-missed-call-callbacks#peak-cover) using local totals and repeat attempts. The monthly figures alone cannot tell you how many people needed a callback.
+
 ## How to reproduce it
 
 Download the four spreadsheets linked in FILES near the start of [reproduce.py](reproduce.py). Use the exact local filenames shown there. The script checks SHA-256 digests and reads the spreadsheets locally. It uses Python 3.13 and openpyxl 3.1.5. Run with assertions enabled.
