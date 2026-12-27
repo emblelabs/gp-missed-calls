@@ -6,7 +6,7 @@
 
 ## Does a callback report show who got through?
 
-Give a supplier three requests, labelled A, B and C. In our [offline phone queue test](callback-demo), the system calls A twice and B once. Its report can show three requests and three calls while C is still waiting for a first attempt. Ask to see the untouched request and who picks it up next.
+Give a supplier three requests, labelled A, B and C. In our [offline phone queue test](callback-demo/README.md), the system calls A twice and B once. Its report can show three requests and three calls while C is still waiting for a first attempt. Ask to see the untouched request and who picks it up next.
 
 ### What the English GP figures can tell us
 
@@ -19,7 +19,7 @@ NHS England counts automatic calls from a virtual queue. In both months the nati
 
 The last column describes a rare reporting pattern. Timing alone could produce a daily difference. We cannot infer why counts differ or attribute missed contacts to any system. The three-request exercise is fictional and separate from the NHS data.
 
-[Check the two national rows](gp-virtual-callbacks.csv) · [Read the NHS definitions](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information) · [Plan callback cover](https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&utm_medium=referral#callback-cover)
+[Check the two national rows](gp-virtual-callbacks.csv) · [Read the NHS definitions](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information) · [GP callback worksheet (PDF)](https://emblelabs.com/assets/resources/gp-callback-audit.pdf) · [Plan callback cover](https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&utm_medium=referral#callback-cover)
 
 Run `python3 -B callback_counts.py` to reproduce this follow-up from NHS England’s September and October day and time files. The original archived missed-call dataset remains separate. National totals include shared accounts. For the practice comparison we match 4,992 practices by code, care board and region, excluding Unassigned. Sum CBT005 and CBT006 across all time bands and dates, including weekends. Among practices with equal positive monthly totals, compare only dates with both counts positive. Dates missing either measure tell us nothing in this check.
 
