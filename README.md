@@ -4,6 +4,20 @@
 
 [Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
 
+## Should extra phone cover end at 10 am?
+
+Before moving someone off the phones, check the next two hours. Among 4,992 matched GP practices, 2,900 had fewer weekday calls from 10 am to noon than from 8 to 10 am in both months. **869 of those 2,900 (30.0%) missed more calls in the quieter window in both months.** Those 869 practices span all 36 ICB areas. The other 2,031 practices had as many or fewer missed calls after 10 in at least one month.
+
+| Practice counts | Fewer incoming calls after 10 | Of those, more missed calls after 10 |
+| --- | ---: | ---: |
+| September | 3,237 | 1,344 |
+| October | 3,106 | 1,367 |
+| Both months, same practices | 2,900 | 869 |
+
+[Find your area in the morning comparison](gp-morning-calls.csv) · [Check the calculation](#reproduce-the-morning-comparison)
+
+For a local check, compare the same half-hour blocks over several Mondays, then repeat for the other weekdays. Separate voicemail and repeat attempts before using the [staffing calculator](https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&utm_medium=referral#peak-cover). NHS missed calls include voicemail. Phone systems can count several attempts by one caller. The figures cannot tell us whether anyone changed shifts or how many callers needed help.
+
 ## Compare your ICB with the other 35 areas
 
 [View the chart and all 36 areas](gp-missed-call-rates.ipynb) · [Open the notebook in Google Colab](https://colab.research.google.com/github/emblelabs/gp-missed-calls/blob/main/gp-missed-call-rates.ipynb)
@@ -64,6 +78,21 @@ Download the four spreadsheets linked in FILES near the start of [reproduce.py](
     diff gp-missed-calls.csv check.csv
 
 The participation workbook, Table 1, identifies practices whose data were included and could be attributed to a single practice. The summary workbook, Table 3, supplies the underlying counts. National totals reconcile to Table 1 before exclusions. The script removes unassigned shared accounts and checks practice identifiers against participation. There were 5,001 individually reported practices in September and 5,004 in October. Of these, 4,992 matched in both periods with unchanged ICB and region codes. Output is aggregate only.
+
+## Reproduce the morning comparison
+
+This [Emble Labs follow-up](https://github.com/emblelabs/gp-missed-calls/blob/main/gp-morning-calls.csv) uses NHS England’s *Cloud Based Telephony By Day and Time* files. It is separate from the archived version 1 dataset. [The script](morning_calls.py) checks both ZIPs against pinned SHA-256 hashes and national totals. It matches the practice, ICB and region codes across months, excluding unassigned accounts, and checks the practice count and all-hours call totals against every row of the original CSV.
+
+For each practice and month, sum Monday–Friday inbound calls (CBT001) and missed calls (CBT004) separately for 08:00–09:59 and 10:00–11:59. The `fewer_inbound` columns require positive inbound counts in both windows and a strict drop after 10. The `fewer_inbound_more_missed` columns also require a strict rise in the **number** missed. The `both_` columns count practices meeting the same test in September and October. Each practice counts once per row. Divide the last column by the preceding one for the repeated share. Small groups can vary considerably.
+
+Run with Python 3.9 or later, using only the standard library.
+
+```sh
+python3 morning_calls.py             # Check the supplied aggregate table offline
+python3 morning_calls.py --download  # Rebuild in memory and compare every row
+```
+
+Alternatively save the [September ZIP](https://files.digital.nhs.uk/7E/33E844/Cloud%20Based%20Telephony%20By%20Day%20and%20Time%20-%20September%202026.zip) and [October ZIP](https://files.digital.nhs.uk/17/305ED1/Cloud%20Based%20Telephony%20By%20Day%20and%20Time%20-%20October%202026.zip) as `september.zip` and `october.zip`. Run `python3 morning_calls.py --directory /path/to/downloads`. Add `--output check.csv` to write a fresh aggregate file instead of comparing it. See the [NHS definitions and reporting limitations](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information).
 
 ## What the figures cannot show
 
