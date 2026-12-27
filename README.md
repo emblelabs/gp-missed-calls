@@ -19,6 +19,8 @@ These follow-up studies by Emble Labs use different samples. Each includes its o
 
 ## Does a callback report show who got through?
 
+[Try the six-call queue simulation](phone-queue/README.md). Even with only 30 minutes of work, two calls can still be open after half an hour. Move the arrivals in the [Python notebook](phone-queue/phone-queue.ipynb) to see which callers are waiting.
+
 Give a supplier three requests, labelled A, B and C. In our [offline phone queue test](callback-demo/README.md), the system calls A twice and B once. Its report can show three requests and three calls while C is still waiting for a first attempt. Ask to see the untouched request and who picks it up next.
 
 ### What the English GP figures can tell us
