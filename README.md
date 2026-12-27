@@ -4,6 +4,25 @@
 
 [Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
 
+## Does a callback report show who got through?
+
+Give a supplier three requests, labelled A, B and C. In our [offline phone queue test](callback-demo), the system calls A twice and B once. Its report can show three requests and three calls while C is still waiting for a first attempt. Ask to see the untouched request and who picks it up next.
+
+### What the English GP figures can tell us
+
+NHS England counts automatic calls from a virtual queue. In both months the national count made was 99.6% of the count requested, rounded to one decimal place. The releases give no way to match an individual request to a call or tell whether the caller answered. A practice could have equal totals for the month and different totals on particular days.
+
+| Period in 2026 | Requested nationally | Made nationally | Matched practices reporting both counts above zero | Of those, equal monthly counts | Of those, a day with unequal positive counts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| September | 2,670,810 | 2,661,045 | 4,340 | 3,912 | 6 |
+| October | 2,537,289 | 2,527,225 | 4,322 | 3,915 | 4 |
+
+The last column describes a rare reporting pattern. Timing alone could produce a daily difference. We cannot infer why counts differ or attribute missed contacts to any system. The three-request exercise is fictional and separate from the NHS data.
+
+[Check the two national rows](gp-virtual-callbacks.csv) · [Read the NHS definitions](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information) · [Plan callback cover](https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&utm_medium=referral#callback-cover)
+
+Run `python3 -B callback_counts.py` to reproduce this follow-up from NHS England’s September and October day and time files. The original archived missed-call dataset remains separate. National totals include shared accounts. For the practice comparison we match 4,992 practices by code, care board and region, excluding Unassigned. Sum CBT005 and CBT006 across all time bands and dates, including weekends. Among practices with equal positive monthly totals, compare only dates with both counts positive. Dates missing either measure tell us nothing in this check.
+
 ## Should extra phone cover end at 10 am?
 
 Before moving someone off the phones, check the next two hours. Among 4,992 matched GP practices, 2,900 had fewer weekday calls from 10 am to noon than from 8 to 10 am in both months. **869 of those 2,900 (30.0%) missed more calls in the quieter window in both months.** Those 869 practices span all 36 ICB areas. The other 2,031 practices had as many or fewer missed calls after 10 in at least one month.
