@@ -1,0 +1,7 @@
+minimum_extra_misses,september,september_practices,october_quieter_more_missed,october_quieter_below_threshold,october_not_quieter,october_quieter_more_missed_pct
+1,quieter_more_missed,1344,869,262,213,64.7
+1,quieter_below_threshold,1893,358,1411,124,18.9
+1,not_quieter,1755,140,66,1549,8.0
+10,quieter_more_missed,1012,648,206,158,64.0
+10,quieter_below_threshold,2225,315,1731,179,14.2
+10,not_quieter,1755,117,89,1549,6.7

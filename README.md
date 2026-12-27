@@ -18,6 +18,22 @@ Before moving someone off the phones, check the next two hours. Among 4,992 matc
 
 For a local check, compare the same half-hour blocks over several Mondays, then repeat for the other weekdays. Separate voicemail and repeat attempts before using the [staffing calculator](https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&utm_medium=referral#peak-cover). NHS missed calls include voicemail. Phone systems can count several attempts by one caller. The figures cannot tell us whether anyone changed shifts or how many callers needed help.
 
+### Would last month’s figures tell you where to check first?
+
+If you only checked practices that missed more calls in the quieter window in September, you would have found **869 of the 1,367** with that pattern in October. You would have overlooked **498**. Recheck the quieter part of the morning even if it looked fine last month.
+
+| What happened after 10 am in September? | Practices | Fewer incoming calls and more missed calls after 10 am in October | Share of that September group |
+| --- | ---: | ---: | ---: |
+| Fewer incoming, more missed | 1,344 | 869 | 64.7% |
+| Fewer incoming, same or fewer missed | 1,893 | 358 | 18.9% |
+| Same or more incoming | 1,755 | 140 | 8.0% |
+
+The earlier 30.0% figure starts with the 2,900 practices that had quieter late mornings **in both months**. This table starts in September and follows every group into October, including practices where calls picked up. We compared weekday totals within each month. A practice could follow the pattern overall even if some days went the other way.
+
+Could one extra missed call explain the result? We repeated the check requiring at least ten additional missed calls in the quieter window each month. Of the 1,012 practices meeting that definition in September, 648 (64.0%) did so again in October. Ten is a sensitivity check, not a staffing standard.
+
+[Download both comparisons](gp-morning-repeat.csv) · [Reproduce the figures](#reproduce-the-morning-comparison)
+
 ## Compare your ICB with the other 35 areas
 
 [View the chart and all 36 areas](gp-missed-call-rates.ipynb) · [Open the notebook in Google Colab](https://colab.research.google.com/github/emblelabs/gp-missed-calls/blob/main/gp-missed-call-rates.ipynb)
@@ -93,6 +109,12 @@ python3 morning_calls.py --download  # Rebuild in memory and compare every row
 ```
 
 Alternatively save the [September ZIP](https://files.digital.nhs.uk/7E/33E844/Cloud%20Based%20Telephony%20By%20Day%20and%20Time%20-%20September%202026.zip) and [October ZIP](https://files.digital.nhs.uk/17/305ED1/Cloud%20Based%20Telephony%20By%20Day%20and%20Time%20-%20October%202026.zip) as `september.zip` and `october.zip`. Run `python3 morning_calls.py --directory /path/to/downloads`. Add `--output check.csv` to write a fresh aggregate file instead of comparing it. See the [NHS definitions and reporting limitations](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information).
+
+For the [month-to-month comparison](gp-morning-repeat.csv), run `python3 repeat_mornings.py` to download and verify both source files, or `python3 repeat_mornings.py --directory PATH` with the same two ZIPs. Add `--print-table` to print the rebuilt CSV. The two sets of three rows use different thresholds on the same practices. Do not add them together.
+
+The script matches the practice, ICB and region codes. All matched practices had positive inbound totals for both windows in both months. We count missing missed-call entries as zero. Ten practices lacked that measure in at least one window. Dropping all ten leaves 869 repeats out of 1,343 September cases (64.7%) and the same 498 October cases that September would have missed. See [NHS England’s data quality notes](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information) on time buckets, differences between suppliers and why call outcomes may not sum to incoming calls. These exploratory comparisons are separate from the archived version 1 files.
+
+A question for the next [scheduled data release](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice) is whether two months tell us more than one. Compare the November recurrence rate in the 869 practices with the pattern in both months against the 498 where we saw it only in October. Report how many from each group remain identifiable, exclude missing practices from the denominator and check how many new cases neither group captures. There are no November results in this table.
 
 ## What the figures cannot show
 
