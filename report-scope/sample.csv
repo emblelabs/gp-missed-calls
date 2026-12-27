@@ -1,0 +1,5 @@
+id,code,sep_missed,sep_inbound,oct_missed,oct_inbound,missed_source,inbound_source
+QOX-1,QOX,54641,421719,51865,409945,matched,matched
+QOX-2,QOX,54641,421719,51865,429639,matched,all
+QOX-3,QOX,54641,421719,56085,409945,all,matched
+QOX-4,QOX,54641,421719,56085,429639,all,all

@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "accepted": 37,
+    "held": 111,
+    "mixed": 74,
+    "different_group": 37,
+    "would_reverse": 20,
+    "rows": 148
+  },
+  "sample": {
+    "accepted": 1,
+    "held": 3,
+    "mixed": 2,
+    "different_group": 1,
+    "would_reverse": 2,
+    "rows": 4
+  },
+  "proposals": {
+    "accepted": 1,
+    "held": 71,
+    "mixed": 69,
+    "different_group": 2,
+    "would_reverse": 18,
+    "count_change_on_reorder": 34,
+    "change_on_reorder": 36,
+    "correct_both_orders": 0,
+    "rows": 72
+  },
+  "whole": {
+    "accepted": 34,
+    "held": 38,
+    "mixed": 0,
+    "different_group": 38,
+    "would_reverse": 1,
+    "count_change_on_reorder": 30,
+    "change_on_reorder": 32,
+    "correct_both_orders": 1,
+    "rows": 72
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "name": "GP calls | Can we compare September and October?",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Run the comparison",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "id": "82db32ea-568f-53bc-938d-72ebafc0413e",
+      "position": [
+        0,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Monthly counts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "ead2a75c-33b8-57c3-bc6a-385e8277032c",
+      "position": [
+        220,
+        240
+      ],
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"proposals\": [\n    {\n      \"id\": \"QOX-1\",\n      \"code\": \"QOX\",\n      \"sep_missed\": 54641,\n      \"sep_inbound\": 421719,\n      \"oct_missed\": 51865,\n      \"oct_inbound\": 409945,\n      \"missed_source\": \"matched\",\n      \"inbound_source\": \"matched\"\n    },\n    {\n      \"id\": \"QOX-2\",\n      \"code\": \"QOX\",\n      \"sep_missed\": 54641,\n      \"sep_inbound\": 421719,\n      \"oct_missed\": 51865,\n      \"oct_inbound\": 429639,\n      \"missed_source\": \"matched\",\n      \"inbound_source\": \"all\"\n    },\n    {\n      \"id\": \"QOX-3\",\n      \"code\": \"QOX\",\n      \"sep_missed\": 54641,\n      \"sep_inbound\": 421719,\n      \"oct_missed\": 56085,\n      \"oct_inbound\": 409945,\n      \"missed_source\": \"all\",\n      \"inbound_source\": \"matched\"\n    },\n    {\n      \"id\": \"QOX-4\",\n      \"code\": \"QOX\",\n      \"sep_missed\": 54641,\n      \"sep_inbound\": 421719,\n      \"oct_missed\": 56085,\n      \"oct_inbound\": 429639,\n      \"missed_source\": \"all\",\n      \"inbound_source\": \"all\"\n    }\n  ]\n}",
+        "options": {}
+      }
+    },
+    {
+      "name": "One row per proposal",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "id": "f2985d63-bfb2-5f70-8490-37ad7c61c8b6",
+      "position": [
+        440,
+        240
+      ],
+      "parameters": {
+        "fieldToSplitOut": "proposals",
+        "include": "noOtherFields",
+        "options": {}
+      }
+    },
+    {
+      "name": "Same practices and valid counts?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "id": "7cebcb67-ac28-5eee-90e6-791c822c5c2f",
+      "position": [
+        680,
+        240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1cf9abf9-717d-515a-9123-87724494abb8",
+              "leftValue": "={{ $json.missed_source === 'matched' && $json.inbound_source === 'matched' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "22884bab-fb8c-5b9c-a1b6-a066894b6e1c",
+              "leftValue": "={{ typeof $json.code === 'string' && $json.code.trim().length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "ae56c89e-6c3f-5c77-a1db-fa382b063fea",
+              "leftValue": "={{ Number.isSafeInteger($json.sep_inbound) && $json.sep_inbound > 0 && Number.isSafeInteger($json.sep_missed) && $json.sep_missed >= 0 && $json.sep_missed <= $json.sep_inbound }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e0aeac99-add9-55a2-82a2-6babc86187b5",
+              "leftValue": "={{ Number.isSafeInteger($json.oct_inbound) && $json.oct_inbound > 0 && Number.isSafeInteger($json.oct_missed) && $json.oct_missed >= 0 && $json.oct_missed <= $json.oct_inbound }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "03fc1866-f97f-5901-b1b3-b15bfcb36bf7",
+              "leftValue": "={{ Number.isSafeInteger($json.oct_missed * $json.sep_inbound) && Number.isSafeInteger($json.sep_missed * $json.oct_inbound) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Compare missed shares",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "ec8c4038-3ccc-5ad9-bc33-4829353af7c6",
+      "position": [
+        960,
+        120
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "53202cdf-dafa-536e-8249-52b1453442a4",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "4c1fa950-2ae8-5b93-8c6d-1021c8941282",
+              "name": "decision",
+              "value": "pass",
+              "type": "string"
+            },
+            {
+              "id": "f865cb19-e118-5e15-9509-86a5af8cd24a",
+              "name": "trend",
+              "value": "={{ ($json.oct_missed * $json.sep_inbound) > ($json.sep_missed * $json.oct_inbound) ? 'up' : (($json.oct_missed * $json.sep_inbound) < ($json.sep_missed * $json.oct_inbound) ? 'down' : 'same') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Hold for review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "82079d6e-abdd-5a06-b512-6ac50f1bc864",
+      "position": [
+        960,
+        400
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ad5b8707-f5db-5735-aa10-28820ccaa4f8",
+              "name": "id",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "4f634af3-a6c4-5837-9103-d43564ec344b",
+              "name": "decision",
+              "value": "review",
+              "type": "string"
+            },
+            {
+              "id": "26080c5d-c83c-58f3-bf7c-ae930ea50777",
+              "name": "trend",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Read first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "4af3a51d-dc42-51ff-8de0-4f14db29ffb9",
+      "position": [
+        -40,
+        -56
+      ],
+      "parameters": {
+        "width": 600,
+        "height": 220,
+        "color": 5,
+        "content": "## 01   Compare the same practices\nEmble Labs · England GP calls · Sep–Oct 2026\n\nClick **Execute workflow** once. Open **Monthly counts** to inspect what changed between proposals. Both missed and inbound calls must cover the same matched practices. Only use public aggregates here."
+      }
+    },
+    {
+      "name": "How to read the branches",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "4f4b03b7-8740-5500-b774-de2b30d2c96e",
+      "position": [
+        600,
+        -140
+      ],
+      "parameters": {
+        "width": 530,
+        "height": 218,
+        "color": 4,
+        "content": "## 02   Read both outputs\n**Compare missed shares** shows October relative to September. Compare the two fractions before rounding.\n\n**Hold for review** leaves the trend empty if a source, area or count fails a check. The labels come from the input. Verify them against the underlying records."
+      }
+    },
+    {
+      "name": "Source and attribution",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "da07be87-3ed1-5a1a-a225-4b9f85ffe7b6",
+      "position": [
+        -40,
+        470
+      ],
+      "parameters": {
+        "width": 600,
+        "height": 180,
+        "color": 7,
+        "content": "## Data source\n**Analyst**  Emble Labs\n\n[Contains information from NHS England, licenced under the current version of the Open Government Licence.](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)"
+      }
+    }
+  ],
+  "connections": {
+    "Run the comparison": {
+      "main": [
+        [
+          {
+            "node": "Monthly counts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monthly counts": {
+      "main": [
+        [
+          {
+            "node": "One row per proposal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One row per proposal": {
+      "main": [
+        [
+          {
+            "node": "Same practices and valid counts?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Same practices and valid counts?": {
+      "main": [
+        [
+          {
+            "node": "Compare missed shares",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hold for review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
