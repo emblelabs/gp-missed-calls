@@ -19,6 +19,8 @@ These follow-up studies by Emble Labs use different samples. Each includes its o
 
 ## Does a callback report show who got through?
 
+[Can your phone and online queues share a job list?](two-channels/README.md) Three calls and six forms represent seven fictional requests. A rule that opens one job per phone number gives the expected seven jobs every time. One request is missing and another is there twice. Try the calls first, then the forms first, and ask the supplier to show which request went missing each time.
+
 [Try the six-call queue simulation](phone-queue/README.md). Even with only 30 minutes of work, two calls can still be open after half an hour. Move the arrivals in the [Python notebook](phone-queue/phone-queue.ipynb) to see which callers are waiting.
 
 [Compare GP call handling quotes](phone-queue/costs.md). An overflow service costs more for the morning but less per completed request in this fictional example. Change the figures to include your team’s time after each call.

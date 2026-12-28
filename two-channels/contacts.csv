@@ -1,0 +1,10 @@
+event,channel,request,contact
+P1,phone,E,desk-1
+P2,phone,G,shared
+P3,phone,F,shared
+W1,form,A,one
+W2,form,B,two
+W3,form,F,shared
+W4,form,C,three
+W5,form,D,four
+W6,form,E,desk-2
