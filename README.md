@@ -2,7 +2,20 @@
 
 **How often does an improving area average hide a rise at an individual practice?** In the matched sample, all 36 integrated care board (ICB) areas had lower missed-call rates in October, but 2,018 of 4,992 practices (40.4%) had higher rates. In 315 practices the count fell while the rate rose. This can happen when inbound volume falls faster than missed calls.
 
-[Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
+[Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access?utm_source=github&utm_medium=referral#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
+
+## Did missed calls fall because the phones were quieter?
+
+Thames Valley recorded 7,094 fewer missed calls in October. A reporting tool might credit most of the fall to lower call volume. Ask it to run the calculation in reverse. The same four counts now put the lower missed-call rate first.
+
+| Start with September, then change | Volume part | Rate part |
+|---|---:|---:|
+| Call volume first | 3,604 | 3,490 |
+| Missed-call rate first | 3,489 | 3,605 |
+
+Changing the volume first values each call at September’s rate. Reversing the order uses October’s rate. **South West London and Thames Valley** were the only two of 36 areas where this switched the larger part. In 29 areas the rate accounted for more either way. In five, volume did. A split like this cannot establish the effect of a new phone system.
+
+[Find your area in the notebook](gp-missed-call-rates.ipynb) · [Download both calculations](volume-and-rate.csv). Section 6 uses unrounded rates. The CSV reports three decimals and includes a separate England row calculated from pooled counts. Run `python3 verify.py` to check this follow-up against the original study.
 
 ## Checks for a GP phone report
 
@@ -113,14 +126,14 @@ print(f"{(sum(fewer) + sum(more)) / total:.1%}")  # 9.5%
 print(sum(n > 0 for n in fewer), len(areas))  # 36 36
 ```
 
-**What would this look like on a reception desk?** Try two fictional half-hours in the [missed-call calculator](https://emblelabs.com/guides/clinic-missed-call-callbacks#call-window).
+**What would this look like on a reception desk?** Try two fictional half-hours in the [missed-call calculator](https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&utm_medium=referral#call-window).
 
 | Half-hour | Incoming attempts | Hung up in queue | Rang out | Combined share |
 | --- | ---: | ---: | ---: | ---: |
 | Before | 40 | 6 | 3 | 9 of 40 (22.5%) |
 | After | 32 | 5 | 3 | 8 of 32 (25.0%) |
 
-The second shift had one fewer hang-up. The incoming total fell faster, so the share rose by 2.5 percentage points. This local measure excludes voicemail from the numerator. NHS England includes it in the monthly measure above. For a staffing decision, [check the busiest half-hour](https://emblelabs.com/guides/clinic-missed-call-callbacks#peak-cover) using local totals and repeat attempts. The monthly figures alone cannot tell you how many people needed a callback.
+The second shift had one fewer hang-up. The incoming total fell faster, so the share rose by 2.5 percentage points. This local measure excludes voicemail from the numerator. NHS England includes it in the monthly measure above. For a staffing decision, [check the busiest half-hour](https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&utm_medium=referral#peak-cover) using local totals and repeat attempts. The monthly figures alone cannot tell you how many people needed a callback.
 
 ## How to reproduce it
 
@@ -162,4 +175,4 @@ Missed calls include voicemails. Call attempts can repeat. The data cannot ident
 
 Contains information from NHS England, licenced under the current version of the Open Government Licence. See [September 2026](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/september-2026), [October 2026](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/october-2026), the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) and [NHS England terms](https://digital.nhs.uk/about-nhs-digital/terms-and-conditions). Retain this source credit and licence link. NHS England has not endorsed this analysis. No additional rights in Emble Labs branding are granted here.
 
-Suggested citation — Emble Labs (13 December 2026), GP missed calls in England, September and October 2026, matched practice analysis, version 1. The [related tool](https://emblelabs.com/tools/gp-phone-access) covers the fuller October dataset, including records outside this matched cohort. Its figures answer a different question.
+Suggested citation — Emble Labs (13 December 2026), GP missed calls in England, September and October 2026, matched practice analysis, version 1. The [related tool](https://emblelabs.com/tools/gp-phone-access?utm_source=github&utm_medium=referral) covers the fuller October dataset, including records outside this matched cohort. Its figures answer a different question.
