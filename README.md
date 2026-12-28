@@ -2,6 +2,8 @@
 
 **How often does an improving area average hide a rise at an individual practice?** In the matched sample, all 36 integrated care board (ICB) areas had lower missed-call rates in October, but 2,018 of 4,992 practices (40.4%) had higher rates. In 315 practices the count fell while the rate rose. This can happen when inbound volume falls faster than missed calls.
 
+Did staff answer more of the calls that came in? At **776 of the 2,974 practices** where the missed share fell, the answered share fell too. [See what changed in the phone menu](outcomes/README.md) or [check your area in section 7](gp-missed-call-rates.ipynb).
+
 [Cite the dataset](https://doi.org/10.5281/zenodo.25172837) · [Emble Labs study](https://emblelabs.com/tools/gp-phone-access?utm_source=github&utm_medium=referral#missed-calls-study) · [Kaggle data and code](https://www.kaggle.com/datasets/emblelabs/gp-missed-calls-in-england-sep-to-oct-2026)
 
 ## Did missed calls fall because the phones were quieter?
@@ -23,6 +25,7 @@ Changing the volume first values each call at September’s rate. Reversing the 
 | --- | --- |
 | [Which areas had the biggest Monday morning surge?](monday/README.md) | Of the 30 areas where at least 80% of practices reported, only West Yorkshire made both top fours. Compare [extra calls and percentage change](monday/areas.csv) before asking a reporting agent to rank areas. |
 | [Why would two reports differ by 7,333 missed calls?](reconciliation/README.md) | The same area code can occur at two levels. Check the published report against 44 named rows and two geographic totals before accepting a number. |
+| [Will a reporting agent stop when a table is missing?](window/README.md) | In six of 36 cases a small model selected weekday figures for a question that included weekends. [Give a supplier the same inputs](window/questions.jsonl) and [check the decisions](window/scores.csv). |
 | [Can changing the order of two tables reverse a report?](report-scope/README.md) | For the same 62 practices the missed-call rate fell. A model picked table B twice. In one order that choice would show a rise. Try the [n8n workflow](report-scope/workflow.json) or [test your supplier](report-scope/supplier.md). |
 | [Do phone and online requests peak together?](phone-and-online/README.md) | At 2,749 practices they did. At 1,710 of those, missed calls peaked at another time. Try the [blank spreadsheet](phone-and-online/gp-peak-planner.xlsx) or give a reporting agent [a five-minute test](phone-and-online/supplier.md). |
 | [Did GP callers reach someone sooner?](menu-time/README.md) | A shorter queue can hide a longer phone menu. Compare the two clocks in a supplier demo and check the October figures for all 36 boards. |

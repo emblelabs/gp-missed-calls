@@ -22,7 +22,7 @@ Ask the team building the agent to show which table supplied each count. Swap th
 
 For a fixed monthly report, select the matching rows in code and calculate the rate directly. If the question can change, identify the group first. Keep a record of which tables qualify. When there is no match, give the reviewer the original question and the sources that were available.
 
-[Compare approaches to enterprise AI workflows at Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose)
+[See what happened when we took away the all-hours table](../window/README.md) · [Check which records a reporting agent used](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#report-scope)
 
 ## What we measured
 

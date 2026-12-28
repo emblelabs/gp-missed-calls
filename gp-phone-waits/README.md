@@ -21,6 +21,30 @@ Check inbound volume in [the area data](https://emblelabs.com/assets/research/gp
 
 In a [separate reporting test](../report-test/README.md), we asked a small local model to choose the fields for this calculation in each of the 36 board areas. It used the right denominator 29 times but never chose the right numerator. The [supplier worksheet](../report-test/supplier.md) lets you check the same thing with your own reporting software.
 
+## Would a callback offer after two minutes come too late?
+
+A GP practice is comparing two settings. One offers a callback after a minute in the queue. The other waits two minutes. Before choosing, ask the supplier what happened in the minute between them.
+
+Across England in October 2026, **593,150 missed calls** had recorded waits of 61–120 seconds. In the same band, **2,551,826 calls were answered**. That’s 4.3 answered for every missed call. Ask whether an earlier prompt would interrupt someone about to get through.
+
+| Recorded wait | Missed calls | Share of all missed calls | Answered calls |
+| --- | ---: | ---: | ---: |
+| Over 60 seconds | 1,792,380 | 49.0% | 9,987,739 |
+| Over 120 seconds | 1,199,230 | 32.8% | 7,435,913 |
+| Over 300 seconds | 593,450 | 16.2% | 3,873,381 |
+
+These are overlapping groups. Subtract the second row from the first to isolate seconds 61–120. Across the 36 integrated care boards, the ratio in that minute ranged from 2.39 answered per missed call in Dorset to 8.60 in Herefordshire and Worcestershire. No board had more than half its missed calls waiting longer than two minutes. Eighteen did at one minute.
+
+**Check your own settings.** Ask for the exact timer start and confirm whether the prompt plays at the threshold or after it. Compare the same shifts. Separate calls answered in the next minute, missed calls, voicemail and repeat attempts. Look up actual callback offers, requests and completed returns separately before estimating staff time.
+
+NHS England’s all-hours figures count attempts. Missed calls include voicemail. The bands do not tell us who qualified for a callback, heard a prompt, accepted one or would have got through with a different setting. This comparison cannot establish how many calls a change would save.
+
+[Download 44 area comparisons](timing.csv) · [Inspect the calculation](timing.py)
+
+From this directory run `python3 -B timing.py > reproduced-timing.csv`, `diff timing.csv reproduced-timing.csv` and `python3 -B test_timing.py`. The source is [waits.csv](waits.csv) above. Each percentage uses its own outcome total. England includes unmapped records. Use one geographic level at a time.
+
+[How two reports can agree on 59.0% while counting different calls](../window/README.md)
+
 ## Check the calculation
 
 1. Download NHS England’s [October By Durations archive](https://files.digital.nhs.uk/1D/C21395/Cloud%20Based%20Telephony%20By%20Durations%20-%20October%202026.zip) as oct-durations.zip. Use the untouched ZIP.
