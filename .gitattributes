@@ -1,0 +1,8 @@
+# Preserve the bytes used by the published study checks and cross-team packets.
+* text=auto eol=lf
+*.csv text eol=lf
+*.zip binary
+*.xlsx binary
+*.pdf binary
+*.png binary
+*.docx binary
