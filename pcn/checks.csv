@@ -1,0 +1,7 @@
+sample,networks,practices,local_missed_ties,local_inbound_match,covered,not_covered,covered_by_missed,covered_by_either,no_local_match,all_local_match,inbound_tied,missed_tied
+main,1092,4838,247,3636,1572,3266,1908,2282,238,32,0,15
+one_icb_per_network,1091,4834,247,3634,1571,3263,1907,2281,238,32,0,15
+one_sub_icb_per_network,1085,4808,243,3620,1560,3248,1895,2268,237,31,0,15
+both_measures_each_window,1020,3724,163,2819,1221,2503,1581,1858,271,50,0,16
+every_daily_record,51,112,1,91,57,55,70,80,12,12,0,1
+single_local_missed_peak,1078,4577,0,3447,1488,3089,1816,2155,249,32,1,14
