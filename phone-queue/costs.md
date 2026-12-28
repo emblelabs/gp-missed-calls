@@ -4,6 +4,8 @@ One caller rings twice. Six calls represent five requests. The automation quote 
 
 [Download the Excel workbook](https://raw.githubusercontent.com/emblelabs/gp-missed-calls/main/phone-queue/gp-call-handling-costs.xlsx) · [Try the six calls with one or two receptionists](https://emblelabs.com/clinic-phone-agent?utm_source=github&utm_medium=referral#gp-call-handling)
 
+If a supplier quotes a monthly allowance, [check each month’s bill first](monthly/README.md). A quiet month can offset a busy one in your average even when the allowance expires. Allocate only the cost of this half hour to the exercise below.
+
 ## What you paid by 08:30
 
 All three options take the same six calls. In this example the practice pays 24 units per hour for staff time. Each minute costs 0.4 units.
