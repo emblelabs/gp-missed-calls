@@ -1,0 +1,7 @@
+join,level,pairs,inbound,missed_access,missed_waits,missed_over_300s
+level_and_code,England,1,32820183,3654786,3654786,593450
+level_and_code,Region,8,32820183,3654786,3654786,593450
+level_and_code,ICB,37,32820183,3654786,3654786,593450
+code_only,England,1,32820183,3654786,3654786,593450
+code_only,Region,9,33089349,3691341,3698257,602085
+code_only,ICB,38,33156352,3698257,3691341,600783

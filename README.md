@@ -21,6 +21,7 @@ Changing the volume first values each call at September’s rate. Reversing the 
 
 | Question | What we found |
 | --- | --- |
+| [Why would two reports differ by 7,333 missed calls?](reconciliation/README.md) | The same area code can occur at two levels. Check the published report against 44 named rows and two geographic totals before accepting a number. |
 | [Can changing the order of two tables reverse a report?](report-scope/README.md) | For the same 62 practices the missed-call rate fell. A model picked table B twice. In one order that choice would show a rise. Try the [n8n workflow](report-scope/workflow.json) or [test your supplier](report-scope/supplier.md). |
 | [Do phone and online requests peak together?](phone-and-online/README.md) | At 2,749 practices they did. At 1,710 of those, missed calls peaked at another time. Try the [blank spreadsheet](phone-and-online/gp-peak-planner.xlsx) or give a reporting agent [a five-minute test](phone-and-online/supplier.md). |
 | [How long did missed calls wait?](gp-phone-waits/README.md) | Across England, 593,450 missed calls had waits over five minutes in October. The count includes voicemail and can include repeat attempts. |
