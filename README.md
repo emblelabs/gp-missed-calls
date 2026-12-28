@@ -2,7 +2,9 @@
 
 **How often does an improving area average hide a rise at an individual practice?** In the matched sample, all 36 integrated care board (ICB) areas had lower missed-call rates in October, but 2,018 of 4,992 practices (40.4%) had higher rates. In 315 practices the count fell while the rate rose. This can happen when inbound volume falls faster than missed calls.
 
-**Planning shared phone cover?** In 238 of 1,092 primary care networks, the two-hour weekday period with the highest average incoming call count coincided with none of the participating practices’ missed-call peaks. [Look up your network and compare incoming and missed calls](pcn/README.md) using the October counts.
+**Checking your own practice?** [Download the offline comparison and blank tally (ZIP)](https://raw.githubusercontent.com/emblelabs/gp-missed-calls/main/tally/gp-call-tally.zip). Compare the same shifts across two weeks to see if the missed share rose as volume fell. [How to count calls](tally/README.md).
+
+**Planning shared phone cover?** In 238 of 1,092 primary care networks, the two-hour weekday period with the highest average incoming call count coincided with none of the participating practices’ missed-call peaks. [Find your network by name or code](https://emblelabs.com/tools/gp-phone-access?utm_source=github&utm_medium=referral#network-peaks) or [check the October calculation](pcn/README.md).
 
 Did staff answer more of the calls that came in? At **776 of the 2,974 practices** where the missed share fell, the answered share fell too. [See what changed in the phone menu](outcomes/README.md) or [check your area in section 7](gp-missed-call-rates.ipynb).
 

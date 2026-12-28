@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GP call tally · Emble Labs</title>
+<style>
+:root {color-scheme:light;--ink:#20384c;--sea:#0d6580;--pale:#dbeaf0;--soft:#476373;--paper:#f8f6ef;--error:#9e3220}
+*{box-sizing:border-box}
+body{max-width:63rem;margin:auto;padding:0 clamp(1rem,5vw,4rem) 2rem;background:var(--paper);color:var(--ink);font:1rem/1.55 'Avenir Next',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.1rem}
+header,footer{justify-content:space-between;border-bottom:1px solid var(--soft);padding:1rem 0}
+header b{font-size:1.25rem;letter-spacing:-.04em}
+header span,small,.note,summary{font-size:.91rem;color:var(--soft)}
+h1,h2{font:normal clamp(2.1rem,5vw,3.7rem)/1.04 Charter,Cambria,Georgia,serif;letter-spacing:-.035em;margin:2rem 0 .8rem}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-top:.2rem}
+p{margin:.6rem 0;max-width:72ch}
+button,a{color:var(--sea);font:inherit;font-weight:650;text-underline-offset:.2em}
+button{border:1px solid currentColor;border-radius:.4rem;background:none;padding:.62rem .95rem;cursor:pointer}
+#choose{color:white;background:var(--sea);border-color:var(--sea)}
+button:hover,a:hover{outline:1px solid var(--sea)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.tools{margin-top:1rem}
+details{margin:.7rem 0 1.4rem}
+summary{cursor:pointer;text-decoration:underline;text-underline-offset:.2em;padding:.3rem 0}
+article{background:white;border-top:.26rem solid var(--sea);padding:clamp(.9rem,3vw,1.8rem);box-shadow:0 .3rem .8rem #20384c09}
+#scope{font-weight:700;color:var(--sea);font-size:.94rem;margin:0 0 .75rem}
+#problem{color:var(--error);font-weight:650}
+.track{height:1rem;background:var(--paper);display:flex;overflow:hidden;border-radius:.15rem}
+.loss{background:var(--sea)}
+.rest{background:var(--pale)}
+.period{display:grid;grid-template-columns:4rem 1fr 8rem;align-items:center;gap:.5rem;margin:.5rem 0}
+.period span:last-child{text-align:right}
+#bars{margin:1.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:clamp(.85rem,2vw,1rem)}
+caption{text-align:left;color:var(--soft);padding:.7rem 0;font-weight:600}
+th,td{padding:.45rem .28rem;text-align:right;border-bottom:1px solid var(--pale)}
+th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:400}
+tbody tr:nth-child(2){color:var(--sea);font-weight:700}
+footer{border:0}
+@media(max-width:34rem){.period{grid-template-columns:1fr auto}.track{grid-area:2/1/3/3}header span{font-size:.8rem}th,td{overflow-wrap:anywhere}th:first-child{width:40%}}
+@media print{body{padding:0;font-size:10pt}article{padding:0;box-shadow:none}header,.tools,details,footer,#intro,#privacy,.track{display:none}th,td{padding:.15rem}h1{margin:.5rem 0;font-size:20pt}.period{display:flex;justify-content:space-between}}
+</style>
+<header><svg width="134" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598.120 80" role="img" aria-label="Emble Labs">
+  <title>Emble Labs · Breaker</title>
+  <svg role="img" aria-label="Emble Labs Breaker three-ink mark" viewBox="0 0 330 228" x="0" y="1.000" width="113.100" height="78">
+  <path d="M 223.070 3.085 C 218.110 3.953, 213.762 5.570, 195.198 13.447 C 189.843 15.720, 186.610 16.265, 173.698 17.076 C 144.423 18.913, 139.142 21.651, 118.182 45.854 C 115.257 49.232, 110.757 53.177, 108.182 54.621 C 85.389 67.403, 71.217 83.179, 49.002 120.500 C 36.864 140.891, 30.148 150.409, 17.791 164.734 C 0.753 184.487, -1.195 190.952, 7.064 200.335 C 17.176 211.823, 39.830 220.315, 70.500 224.113 C 85.104 225.922, 127.986 225.607, 147.500 223.548 C 188.765 219.193, 217.705 212.524, 250.284 199.861 L 263.500 194.725 276.500 194.067 C 291.171 193.325, 291.431 193.226, 300.729 184.859 C 304.453 181.508, 311.487 176.119, 316.359 172.883 C 321.232 169.648, 324.762 167, 324.204 167 C 323.647 167, 314.290 169.480, 303.413 172.512 C 216.426 196.754, 140.709 204.503, 84 194.966 C 67.299 192.157, 47.346 185.987, 45.547 183.076 C 44.866 181.974, 55.109 177.916, 65.500 175.170 C 86.310 169.671, 110.128 167.283, 167.416 164.951 C 209.576 163.236, 240.434 159.454, 265.988 152.871 C 286.777 147.516, 298.745 141.484, 311.246 130.058 C 316.862 124.926, 322.220 122, 326.003 122 C 329.141 122, 326.937 118.672, 322.359 116.500 C 317.086 113.998, 304.858 114.895, 295.500 118.471 C 258.035 132.788, 236.715 137.411, 208 137.446 C 190.211 137.467, 182.685 136.183, 172.376 131.367 C 150.336 121.072, 146.556 98.475, 163.765 79.888 C 173.580 69.286, 189.924 60.224, 205.707 56.635 C 244.838 47.735, 267.395 77.207, 242.166 104.271 C 236.805 110.022, 237.412 110.029, 249.845 104.370 C 284.349 88.665, 296.027 60.150, 270.500 53.935 C 267.996 53.325, 268.373 53.188, 272.782 53.102 C 285.417 52.858, 295.441 62.450, 292.002 71.495 L 290.871 74.470 293.447 72.050 C 300.454 65.467, 298.564 51.092, 289.664 43.278 C 285.422 39.553, 279.806 37.354, 270 35.576 L 262.500 34.216 273.191 34.108 C 279.362 34.046, 284.143 34.423, 284.500 35 C 284.840 35.550, 284.529 36.031, 283.809 36.070 C 283.089 36.108, 284.539 36.768, 287.031 37.536 C 293.215 39.442, 297.390 43.888, 296.796 47.933 C 296.258 51.604, 296.928 51.770, 299.826 48.686 C 303.463 44.814, 302.786 39.343, 297.750 31.902 C 291.631 22.862, 287.727 20.085, 279.383 18.837 C 267.411 17.046, 263.984 15.814, 255.766 10.344 C 244.922 3.128, 235.179 0.965, 223.070 3.085" stroke="none" fill="#25394F" fill-rule="evenodd" />
+  <defs>
+    <clipPath id="outline-breaker">
+      <path d="M 223.070 3.085 C 218.110 3.953, 213.762 5.570, 195.198 13.447 C 189.843 15.720, 186.610 16.265, 173.698 17.076 C 144.423 18.913, 139.142 21.651, 118.182 45.854 C 115.257 49.232, 110.757 53.177, 108.182 54.621 C 85.389 67.403, 71.217 83.179, 49.002 120.500 C 36.864 140.891, 30.148 150.409, 17.791 164.734 C 0.753 184.487, -1.195 190.952, 7.064 200.335 C 17.176 211.823, 39.830 220.315, 70.500 224.113 C 85.104 225.922, 127.986 225.607, 147.500 223.548 C 188.765 219.193, 217.705 212.524, 250.284 199.861 L 263.500 194.725 276.500 194.067 C 291.171 193.325, 291.431 193.226, 300.729 184.859 C 304.453 181.508, 311.487 176.119, 316.359 172.883 C 321.232 169.648, 324.762 167, 324.204 167 C 323.647 167, 314.290 169.480, 303.413 172.512 C 216.426 196.754, 140.709 204.503, 84 194.966 C 67.299 192.157, 47.346 185.987, 45.547 183.076 C 44.866 181.974, 55.109 177.916, 65.500 175.170 C 86.310 169.671, 110.128 167.283, 167.416 164.951 C 209.576 163.236, 240.434 159.454, 265.988 152.871 C 286.777 147.516, 298.745 141.484, 311.246 130.058 C 316.862 124.926, 322.220 122, 326.003 122 C 329.141 122, 326.937 118.672, 322.359 116.500 C 317.086 113.998, 304.858 114.895, 295.500 118.471 C 258.035 132.788, 236.715 137.411, 208 137.446 C 190.211 137.467, 182.685 136.183, 172.376 131.367 C 150.336 121.072, 146.556 98.475, 163.765 79.888 C 173.580 69.286, 189.924 60.224, 205.707 56.635 C 244.838 47.735, 267.395 77.207, 242.166 104.271 C 236.805 110.022, 237.412 110.029, 249.845 104.370 C 284.349 88.665, 296.027 60.150, 270.500 53.935 C 267.996 53.325, 268.373 53.188, 272.782 53.102 C 285.417 52.858, 295.441 62.450, 292.002 71.495 L 290.871 74.470 293.447 72.050 C 300.454 65.467, 298.564 51.092, 289.664 43.278 C 285.422 39.553, 279.806 37.354, 270 35.576 L 262.500 34.216 273.191 34.108 C 279.362 34.046, 284.143 34.423, 284.500 35 C 284.840 35.550, 284.529 36.031, 283.809 36.070 C 283.089 36.108, 284.539 36.768, 287.031 37.536 C 293.215 39.442, 297.390 43.888, 296.796 47.933 C 296.258 51.604, 296.928 51.770, 299.826 48.686 C 303.463 44.814, 302.786 39.343, 297.750 31.902 C 291.631 22.862, 287.727 20.085, 279.383 18.837 C 267.411 17.046, 263.984 15.814, 255.766 10.344 C 244.922 3.128, 235.179 0.965, 223.070 3.085" stroke="none" fill="#25394F" fill-rule="evenodd" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#outline-breaker)" fill="#526F89">
+    <path d="M-8 199 C26 177 56 139 81 107 C106 73 129 42 169 26 C203 10 240 11 272 21 C291 26 311 34 329 43 L339 -11 H-9Z" />
+    <path d="M18 180 C49 158 68 132 99 114 C113 106 124 102 139 102 C118 107 99 122 83 136 C58 158 45 171 18 180Z" />
+    <path fill="#9BBACB" d="M 102 126 C 121 111 130 99 141 83 C 160 55 182 40 211 36 C 188 44 173 59 160 78 C 149 95 136 112 119 119 C 113 122 107 124 102 126 Z" />
+  </g>
+</svg><g transform="translate(129.100 2.8)" fill="#25394F">
+    <g id="Emble">
+      <path d="M0.5 71.5V0.5H48.7V12.19H14.05V30.13H47.5V41.67H14.05V59.81H49.5V71.5Z" />
+      <path d="M57.3 71.5V18.05H69.37L69.8 31.09L68.51 30.51Q69.5 26.2 71.75 23.16Q74 20.12 77.23 18.49Q80.47 16.85 84.33 16.85Q91.1 16.85 95.29 20.72Q99.48 24.58 100.63 31.25L98.85 31.28Q99.74 26.59 101.95 23.4Q104.17 20.2 107.5 18.53Q110.84 16.85 115.01 16.85Q120.58 16.85 124.57 19.18Q128.56 21.5 130.71 26.03Q132.87 30.55 132.87 37.13V71.5H119.52V40.69Q119.52 34.16 117.37 30.89Q115.23 27.63 110.67 27.63Q107.69 27.63 105.57 29.2Q103.45 30.78 102.31 33.77Q101.17 36.76 101.17 41.02V71.5H88.9V41.02Q88.9 34.55 86.94 31.09Q84.98 27.63 80.21 27.63Q77.23 27.63 75.11 29.2Q72.99 30.78 71.82 33.79Q70.65 36.81 70.65 41.02V71.5Z" />
+      <path d="M170.38 72.7Q164.79 72.7 160.62 70.3Q156.46 67.89 154.16 63.59L153.86 71.5H141.17V0.5H154.52V25.63Q156.66 21.97 160.77 19.41Q164.88 16.85 170.38 16.85Q177.24 16.85 182.27 20.29Q187.31 23.74 190.06 30.01Q192.82 36.27 192.82 44.77Q192.82 53.27 190.06 59.54Q187.31 65.81 182.27 69.25Q177.24 72.7 170.38 72.7ZM167.13 62.04Q172.53 62.04 175.77 57.46Q179.02 52.88 179.02 44.77Q179.02 36.61 175.82 32.06Q172.62 27.51 167.24 27.51Q163.24 27.51 160.37 29.54Q157.5 31.58 156.01 35.44Q154.52 39.3 154.52 44.77Q154.52 50.1 156.01 53.99Q157.5 57.87 160.34 59.96Q163.19 62.04 167.13 62.04Z" />
+      <path d="M212.32 71.5Q206.28 71.5 202.75 68.42Q199.22 65.35 199.22 58.53V0.5H212.57V57.15Q212.57 59.29 213.62 60.28Q214.67 61.26 216.63 61.26H220.47V71.5Z" />
+      <path d="M251.64 72.7Q243.6 72.7 237.67 69.25Q231.75 65.81 228.51 59.51Q225.27 53.22 225.27 44.77Q225.27 36.33 228.51 30.08Q231.75 23.84 237.62 20.34Q243.49 16.85 251.42 16.85Q259.13 16.85 264.9 20.28Q270.67 23.71 273.82 30.14Q276.98 36.56 276.98 45.55V48.46H239.11Q239.47 55.33 242.85 58.76Q246.22 62.18 251.82 62.18Q255.98 62.18 258.75 60.34Q261.51 58.49 262.63 55.03L276.22 55.87Q274.08 63.69 267.53 68.2Q260.98 72.7 251.64 72.7ZM239.11 39.7H263.19Q262.81 33.36 259.61 30.27Q256.42 27.19 251.42 27.19Q246.4 27.19 243.12 30.42Q239.85 33.66 239.11 39.7Z" />
+    </g>
+    <g id="labs">
+      <path d="M298.28 71.5Q293.04 71.5 289.86 68.8Q286.68 66.1 286.68 60.18V0.5H297.28V59.18Q297.28 61.02 298.22 61.93Q299.16 62.84 300.92 62.84H305.18V71.5Z" />
+      <path d="M328.2 72.7Q319.94 72.7 314.96 68.88Q309.98 65.06 309.98 58.22Q309.98 51.34 314.13 47.45Q318.28 43.56 327 41.9L345.28 38.42Q345.28 32.22 342.4 29.14Q339.52 26.06 333.84 26.06Q328.76 26.06 325.83 28.35Q322.9 30.64 321.84 34.96L310.88 34.28Q312.4 26.32 318.38 21.71Q324.36 17.1 333.84 17.1Q344.64 17.1 350.26 22.84Q355.88 28.58 355.88 38.98V59.66Q355.88 61.62 356.57 62.38Q357.26 63.14 358.76 63.14H360.66V71.5Q360.16 71.64 359.04 71.73Q357.92 71.82 356.74 71.82Q353.28 71.82 350.86 70.7Q348.44 69.58 347.22 67.05Q346 64.52 346 60.22L347.08 60.7Q346.3 64.16 343.64 66.9Q340.98 69.64 336.97 71.17Q332.96 72.7 328.2 72.7ZM329.92 64.34Q334.7 64.34 338.13 62.48Q341.56 60.62 343.42 57.33Q345.28 54.04 345.28 49.82V46.42L329.76 49.42Q324.94 50.34 322.97 52.25Q321 54.16 321 57.22Q321 60.6 323.36 62.47Q325.72 64.34 329.92 64.34Z" />
+      <path d="M395.14 72.7Q389.6 72.7 385.36 70.27Q381.12 67.84 378.82 63.54L378.52 71.5H368.66V0.5H379.26V25.78Q381.32 22.32 385.48 19.71Q389.64 17.1 395.14 17.1Q402.08 17.1 407.15 20.52Q412.22 23.94 415 30.17Q417.78 36.4 417.78 44.9Q417.78 53.4 415 59.63Q412.22 65.86 407.15 69.28Q402.08 72.7 395.14 72.7ZM393.42 63.52Q399.54 63.52 403.15 58.54Q406.76 53.56 406.76 44.9Q406.76 36.16 403.17 31.22Q399.58 26.28 393.58 26.28Q389.08 26.28 385.86 28.49Q382.64 30.7 380.95 34.86Q379.26 39.02 379.26 44.9Q379.26 50.6 380.95 54.8Q382.64 59 385.82 61.26Q389 63.52 393.42 63.52Z" />
+      <path d="M447.04 72.7Q439.3 72.7 434.15 70.39Q429 68.08 426.29 64.02Q423.58 59.96 423.18 54.74L434.12 54.16Q434.88 58.64 437.79 61.23Q440.7 63.82 447.06 63.82Q452 63.82 454.67 62.21Q457.34 60.6 457.34 57.1Q457.34 55.14 456.44 53.84Q455.54 52.54 452.91 51.56Q450.28 50.58 445.2 49.66Q437.46 48.24 433.07 46.16Q428.68 44.08 426.9 41.03Q425.12 37.98 425.12 33.62Q425.12 26.32 430.62 21.71Q436.12 17.1 446.48 17.1Q453.84 17.1 458.53 19.54Q463.22 21.98 465.64 25.97Q468.06 29.96 468.52 34.58L457.64 35.18Q457.48 32.68 456.27 30.58Q455.06 28.48 452.66 27.23Q450.26 25.98 446.28 25.98Q441.16 25.98 438.65 27.99Q436.14 30 436.14 33.18Q436.14 35.56 437.13 37.08Q438.12 38.6 440.6 39.56Q443.08 40.52 447.36 41.24Q455.38 42.5 459.98 44.54Q464.58 46.58 466.47 49.63Q468.36 52.68 468.36 57.02Q468.36 64.5 462.47 68.6Q456.58 72.7 447.04 72.7Z" />
+    </g>
+  </g>
+</svg><span>GP reception &nbsp; / &nbsp; Shift review</span></header>
+<main>
+<h1>Did fewer calls mean fewer misses?</h1>
+<p id="intro">Tally the same hours on matching weekdays before and after a change. Compare one to five pairs from a single practice.</p>
+<div class="tools">
+<input id="file" type="file" hidden accept=".csv,text/csv">
+<button id="choose" type="button">Open tally CSV</button>
+<button id="sample" type="button">Show example</button>
+<a href="https://emblelabs.com/assets/guides/gp-call-tally.csv">Get blank tally</a>
+</div>
+<p id="privacy" class="note">Only use anonymous counts. The file stays in this tab. Links open online.</p>
+<details><summary>How to fill in the tally</summary>
+<p>Keep the header and all ten weekday rows. The two example rows are ignored. Use the same branch and counting method. Enter a time range such as 08:30-09:00 and whole counts. Include zeros. Leave both rows empty after the day for weekdays you skip.</p>
+<p>Give every attempt one outcome, and every answered call one reason. Enter the number still awaiting a response at close if known. Leave out names, phone numbers, notes and formulas. Save as comma-separated UTF-8.</p></details>
+<noscript>Enable JavaScript to compare the counts locally.</noscript>
+<p id="problem" role="alert"></p>
+<div role="status" id="progress"></div>
+<article id="result" hidden>
+<p id="scope"></p><h2 id="headline"></h2>
+<p id="next"></p>
+<div id="bars"></div>
+<table><caption>Totals across paired shifts</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Here a miss means a queue hang-up or a ring-out. Voicemail and agreed callbacks stay in the denominator only. The NHS missed-call measure also counts voicemail. These are attempts. A caller can ring more than once.</p>
+<p class="note">Rates use total attempts across the matched shifts. Closing figures show the largest daily backlog, with “Unknown” if a count is missing. A comparison alone cannot tell you what caused a change.</p>
+</article>
+</main>
+<footer><a href="https://emblelabs.com/guides/clinic-missed-call-callbacks?utm_source=github&amp;utm_medium=referral#reduce-call-volume">Read the GP call guide</a>
+<a href="https://emblelabs.com/book?utm_source=github&amp;utm_medium=referral">Discuss your phone system with Emble Labs</a></footer>
+<script>
+'use strict';
+const header='Week,Day,Time window,Incoming attempts,Answered,Queue hang-ups,Rang out,Voicemail,Agreed callback,Other outcome,Answered - prescription status,Answered - repeat request,Answered - appointment,Answered - other reason,Still awaiting response at close';
+const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const sampleRows=['40,29,6,3,1,1,0,7,3,15,4,','36,25,6,3,1,1,0,3,3,15,4,'];
+function demand(ok,message){if(!ok) throw new Error(message)}
+function compare(raw){
+  demand(raw.length<12000,'Use the original two-week tally CSV.');
+  const lines=raw.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/).map(line=>line.split(',').map(value=>value.trim().replace(/^"([^"]*)"$/,'$1')));
+  demand(lines.shift().join(',')===header,'Start with the original column names in the blank tally.');
+  const groups=[new Map(),new Map()], examples=new Set();
+  for(const fields of lines){
+    const [week,day,period,...nums]=fields;
+    demand(fields.length===15,'Use 15 columns in every row. Save a comma-separated CSV.');
+    if(week==='Example before'||week==='Example after'){
+      const index=week==='Example before'?0:1;
+      demand(!examples.has(week)&&day==='Monday'&&period==='08:30-09:00'&&nums.join(',')===sampleRows[index],'Leave example rows unchanged or delete them.');
+      examples.add(week);
+      continue;
+    }
+    const group=week==='Before'?groups[0]:week==='After'?groups[1]:null;
+    demand(group&&days.includes(day)&&!group.has(day),'Include one Before row and one After row for every weekday.');
+    if(!period&&nums.every(v=>!v)){group.set(day,null);continue}
+    const row=week+' · '+day;
+    const match=/^([01]\d|2[0-3]):([0-5]\d)[-–]([01]\d|2[0-3]):([0-5]\d)$/.exec(period);
+    demand(match&&match[1]+match[2]<match[3]+match[4],row+' needs a same-day time window such as 08:30-09:00.');
+    demand(nums.every((n,i)=>(i===11&&!n)||/^(0|[1-9]\d{0,5})$/.test(n)),row+' needs whole counts from 0 to 999999. Only the closing count can be blank.');
+    const n=nums.map(v=>v===''?null:Number(v));
+    demand(n[0]===n[1]+n[2]+n[3]+n[4]+n[5]+n[6],row+' outcomes must add up to incoming attempts.');
+    demand(n[1]===n[7]+n[8]+n[9]+n[10],row+' reasons must add up to answered calls.');
+    group.set(day,{period:period.replace('–','-'),n});
+  }
+  demand(groups.every(g=>g.size===5),'Keep both weeks of weekday rows, including unused days.');
+  const active=[];
+  for(const day of days){
+    const [a,b]=groups.map(g=>g.get(day));
+    if(!a&&!b)continue;
+    demand(a&&b&&a.period===b.period,'Match both '+day+' time windows or leave both rows blank.');
+    active.push(day);
+  }
+  demand(active.length,'No completed shifts yet. Fill in a matching weekday before and after the change.');
+  const totals=groups.map(group=>{
+    const data=active.map(day=>group.get(day).n);
+    const n=data[0].map((_,i)=>data.reduce((sum,v)=>sum+v[i],0));
+    const missed=n[2]+n[3];
+    return {attempts:n[0],answered:n[1],missed,status:n[7],other:n[1]-n[7],rate:n[0]===0?null:missed/n[0],
+      close:data.some(v=>v[11]===null)?null:Math.max(...data.map(v=>v[11]))};
+  });
+  return {totals,active};
+}
+function example(){
+  return [header,...['Before','After'].flatMap((week,i)=>days.map((day,d)=>week+','+day+','+(d===0?'08:30-09:00,'+sampleRows[i]:','.repeat(12))))].join('\n');
+}
+function advice([a,b]){
+  const delta=b.missed-a.missed;
+  const change=b.attempts-a.attempts;
+  if(a.rate===null||b.rate===null)return [a.rate===null && b.rate===null ? 'Both periods have no calls.' : 'One period has no calls.','Check opening hours and recording coverage before comparing missed shares.'];
+  const calls=change===0?'Same call volume':Math.abs(change)+' '+(change<0?'fewer':'more')+' '+(Math.abs(change)===1?'attempt':'attempts');
+  const misses=delta===0?'misses unchanged':Math.abs(delta)+' '+(delta<0?'fewer':'more')+' '+(Math.abs(delta)===1?'miss':'misses');
+  let step;
+  if(delta<0&&b.rate>=a.rate)step='The missed count fell, but so did demand. Check why the share missed did not fall before changing cover.';
+  else if(delta>=0&&change<0)step='The phones were quieter. Check which calls still rang out or ended in the queue before reducing cover.';
+  else if(b.rate<a.rate)step='The share missed fell. Check whether work moved to voicemail, callbacks or online forms before crediting the change.';
+  else step='Check the busiest half-hour separately and review its queue hang-ups and ring-outs with the reception team.';
+  if(a.close!==null&&b.close!==null&&b.close>a.close)step+=' The largest closing backlog grew. Check who owns those open requests.';
+  return [calls+', '+misses+'.',step];
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+let revision=0;
+function make(tag,text){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  return node;
+}
+function draw(csv,isDemo){
+  el('problem').textContent='';
+  el('result').hidden=true;
+  let report;
+  try { report=compare(csv) } catch(err) {
+    el('progress').textContent='';
+    el('problem').textContent=err.message;
+    return;
+  }
+  const {totals,active}=report;
+  const [head,next]=advice(totals);
+  const label=isDemo?'Fictional example · Monday 08:30–09:00':'Your tally · '+active.join(', ');
+  el('scope').textContent=label;
+  el('headline').textContent=head;
+  el('next').textContent=next;
+  const scale=Math.max(...totals.map(t=>t.attempts),1);
+  el('bars').replaceChildren();
+  for(const [i,t] of totals.entries()){
+    const bar=make('div',''), track=make('div','');
+    bar.className='period';track.className='track';
+    track.setAttribute('aria-hidden','true');
+    for(const [name,count] of [['loss',t.missed],['rest',t.attempts-t.missed]]){
+      const segment=make('span','');
+      segment.className=name;
+      segment.style.width=(count*100/scale)+'%';
+      track.append(segment);
+    }
+    bar.append(make('span',i?'After':'Before'),track,make('span',t.missed+' of '+t.attempts+' missed'));
+    el('bars').append(bar);
+  }
+  el('rows').replaceChildren();
+  for(const [key,title] of Object.entries({attempts:'Incoming attempts',missed:'Hang-ups and ring-outs',rate:'Share missed',answered:'Answered',status:'Prescription status calls',other:'Other answered calls',close:'Highest count awaiting a response at close'})){
+    const tr=make('tr',''),th=make('th',title);th.scope='row';tr.append(th);
+    for(const t of totals){
+      const v=t[key];
+      tr.append(make('td',key==='rate'?(v===null?'No rate':(v*100).toFixed(1)+'%'):v===null?'Unknown':v.toLocaleString('en-GB')));
+    }
+    el('rows').append(tr);
+  }
+  el('result').hidden=false;
+  el('progress').textContent='';
+  el('headline').tabIndex=-1;
+  if(!isDemo)el('headline').focus({preventScroll:true});
+}
+el('choose').onclick=()=>el('file').click();
+el('sample').onclick=()=>{revision++;draw(example(),true);el('progress').textContent='Showing the fictional Monday example.'};
+el('file').onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file)return;
+  const current=++revision;
+  event.target.value='';
+  el('result').hidden=true;
+  el('problem').textContent='';
+  el('progress').textContent='Reading the tally…';
+  try{
+    if(file.size>12000)throw new Error();
+    const csv=await file.text();
+    if(current===revision)draw(csv,false);
+  }catch{
+    if(current!==revision)return;
+    el('progress').textContent='';
+    el('problem').textContent='Choose a small UTF-8 tally CSV.';
+  }
+};
+draw(example(),true);
+</script>
+</html>

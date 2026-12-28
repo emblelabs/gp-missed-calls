@@ -2,9 +2,9 @@
 
 **Check the busiest period for missed calls at each practice before choosing a shared overflow window.** For each network in October 2026, we found the two-hour weekday period with the most incoming calls on average. That period also had the highest average number of missed calls at 1,572 of 4,838 practices (32.5%). In **238 of 1,092** primary care networks (PCNs) in England, it missed every participating practice’s peak.
 
-[Download the PCN lookup workbook](https://raw.githubusercontent.com/emblelabs/gp-missed-calls/main/pcn/network-review.xlsx) · [Find a PCN code in the CSV](networks.csv) · [See how the sample changes the answer](checks.csv)
+[Find your PCN by name or code](https://emblelabs.com/tools/gp-phone-access?utm_source=github&utm_medium=referral#network-peaks) · [Names and board areas](names.csv) · [Download the PCN lookup workbook](https://raw.githubusercontent.com/emblelabs/gp-missed-calls/main/pcn/network-review.xlsx) · [Find a PCN code in the CSV](networks.csv) · [See how the sample changes the answer](checks.csv)
 
-## Try it with U35980
+## Try it with Central Liverpool (U35980)
 
 Enter a PCN code in **Lookup cell B5**. The workbook runs offline. Each time marks the start of a two-hour period. The numbers count practices, so a large surgery still counts once.
 
@@ -43,6 +43,20 @@ python3 -B -m unittest test_peaks
 ```
 
 To rebuild the workbook, run `python3 -B workbook.py` beside `networks.csv` with XlsxWriter installed. We used version 3.2.9.
+
+## Where do network names come from?
+
+We matched the phone sample by PCN code to the [October 2026 NHS England online consultation archive](https://files.digital.nhs.uk/B5/8B4DCE/Submissions%20via%20OC%20Systems%20By%20Day%20and%20Time%20-%20October%202026.zip) for names and board areas only. The call counts come entirely from the phone data. The areas describe the online file's affiliations. A network may span more than one board.
+
+There were names for 1,091 of 1,092 codes. U49727 is still in the results by code. Two networks are called Grand Union. Check the area and code before selecting one.
+
+To reproduce the lookup from this folder, save the archive as online.zip and run
+
+```sh
+python3 -I -B names.py /path/to/online.zip > rebuilt-names.csv
+cmp rebuilt-names.csv names.csv
+python3 -B -m unittest test_names
+```
 
 **Source and credit.** Emble Labs, 28 December 2026. Contains information from NHS England, licenced under the current version of the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Retain this credit and licence link. [Definitions](https://digital.nhs.uk/data-and-information/publications/statistical/cloud-based-telephony-data-in-general-practice/support-information) · [NHS England terms](https://digital.nhs.uk/about-nhs-digital/terms-and-conditions). NHS England has not endorsed this analysis.
 
