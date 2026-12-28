@@ -14,6 +14,8 @@ Emble Labs tried this with [nine fictional records](contacts.csv). Request E arr
 
 **Now try the forms first.** F gets the job and G loses it. We checked all 84 ways to interleave the two queues while preserving order within each. Grouping by contact missed F in 34 orders and G in 50. The total looked right in every order. [Results](results.csv)
 
+[Did moving four calls online save reception time?](workload.md) In the fictional example the same seven requests took four extra minutes. Change the handling times to see when the answer flips.
+
 ## Try the test with your supplier
 
 Ask the supplier to show one open job per request, with all of that request’s events attached. E should have P1 and W6, F should have P3 and W3, and G should have P2 alone. Also try a missing reference. Ask where staff can review an uncertain match before anything is merged. The replay tests job creation. The export check below tests how the supplier grouped the nine events. Inspect missing references separately.
