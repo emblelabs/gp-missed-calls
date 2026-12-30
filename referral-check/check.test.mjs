@@ -80,3 +80,46 @@ for (const [reason,change] of Object.entries({
 })) test('reject '+reason,()=>{
  const b=load(); change(b); assert.throws(()=>audit(b));
 });
+
+test('explicit positive flags and matching reference types keep the original result',()=>{
+  const b=load();
+  get(b,'r1').doNotPerform=false;
+  get(b,'p1').active=true;
+  get(b,'p1').deceasedBoolean=false;
+  get(b,'intake').active=true;
+  get(b,'t1').owner.type='Organization';
+  get(b,'a1a').participant[0].actor.type='Patient';
+  assert.deepEqual(audit(b),audit(load()));
+});
+test('valid codes may still leave acceptance unproven',()=>{
+  for (const [field,value] of [['intent','unknown'],['intent','proposal'],['status','ready']]) {
+    const b=load();
+    get(b,'t1')[field]=value;
+    assert.deepEqual(row(b,'r1').issues,['acceptance-unproven']);
+  }
+});
+for (const [reason,change] of Object.entries({
+  'negated order':b=>get(b,'r1').doNotPerform=true,
+  'ambiguous negation':b=>get(b,'r1')._doNotPerform={id:'unknown'},
+  'string negation':b=>get(b,'r1').doNotPerform='false',
+  'inactive desk':b=>get(b,'intake').active=false,
+  'inactive patient':b=>get(b,'p1').active=false,
+  'linked patient':b=>get(b,'p1').link=[{type:'replaced-by',other:{reference:'Patient/p2'}}],
+  'deceased patient':b=>get(b,'p1').deceasedBoolean=true,
+  'partial export':b=>b.meta={tag:[{code:'SUBSETTED'}]},
+  'contained booking':b=>get(b,'r1').contained=[{...structuredClone(get(b,'a1a')),id:'local',basedOn:[{reference:'#'}]}],
+  'contained task':b=>get(b,'r1').contained=[{...structuredClone(get(b,'t1')),id:'local',focus:{reference:'#'}}],
+  'unspecified rules':b=>b._implicitRules={id:'special'},
+  'unhandled rules':b=>b.implicitRules='https://example.org/special',
+  'nested modifier':b=>get(b,'a1a').participant[0].modifierExtension=[{url:'https://example.org/special',valueBoolean:true}],
+  'conflicting type':b=>get(b,'t1').owner.type='Patient',
+  'unresolved second actor':b=>get(b,'a1a').participant.push({actor:{identifier:{value:'p5'}},status:'accepted'}),
+  'misspelled receipt':b=>get(b,'t2').status='recieved',
+  'unsupported task intent':b=>get(b,'t2').intent='directive',
+  'invalid appointment status':b=>get(b,'a4a').status='canceled',
+  'invalid participant status':b=>get(b,'a4a').participant[0].status='unknown'
+})) test('withhold report for '+reason,()=>{
+  const b=load();
+  change(b);
+  assert.throws(()=>audit(b),/^Error: Unsupported /);
+});

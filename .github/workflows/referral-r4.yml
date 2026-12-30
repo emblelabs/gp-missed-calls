@@ -1,0 +1,63 @@
+name: Compare the FHIR R4 validator and the referral desk check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/referral-r4.yml
+      - referral-check/**
+      - skills/fhir-referral-handoff/references/referrals.json
+
+permissions: {}
+
+jobs:
+  compare:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch this public commit
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          for bin in "$RUNNER_TOOL_CACHE"/node/{24,22}.*/x64/bin; do
+            if [[ -x "$bin/node" ]]; then
+              echo "$bin" >> "$GITHUB_PATH"
+              break
+            fi
+          done
+      - name: Test the eight synthetic handoffs and withheld reports
+        working-directory: referral-check
+        run: |
+          set -euo pipefail
+          node --version
+          npm ci --ignore-scripts --no-audit --no-fund --engine-strict
+          node --test check.test.mjs
+          node controls.mjs
+          node check.mjs | cmp - result.json
+      - name: Check the published HL7 validator and reproduce all three results
+        working-directory: referral-check
+        run: |
+          set -euo pipefail
+          export PATH="$JAVA_HOME_21_X64/bin:$PATH"
+          java -version
+          jar="$RUNNER_TEMP/validator_cli.jar"
+          curl -fsSL --proto '=https' --max-time 180 --retry 2 \
+            https://github.com/hapifhir/org.hl7.fhir.core/releases/download/7.0.11/validator_cli.jar -o "$jar"
+          python3 compare-validator.py "$jar" > "$RUNNER_TEMP/paired.json"
+          cmp "$RUNNER_TEMP/paired.json" paired-results.json
+          {
+            echo '## Synthetic handoffs checked with HL7 R4 and the Emble desk rule'
+            echo "Source commit $GITHUB_SHA"
+            echo 'The validator checks base R4 structure with the terminology server disabled. Each collection had 33 narrative warnings.'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/paired.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"

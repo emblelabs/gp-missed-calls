@@ -12,7 +12,7 @@ Did staff answer more of the calls that came in? At **776 of the 2,974 practices
 
 **Comparing monthly GP call handling quotes?** At the same 900 billed minutes, a busy second month can reverse which plan costs less. [Check two published UK plans against your monthly totals](phone-queue/monthly/README.md). The example uses fictional minutes, separate from the NHS figures.
 
-**What happens after a callback leads to a referral?** [Check the receiving team's task and booking together](referral-check/README.md). This separate FHIR R4 exercise uses fictional records. A named team and a booked appointment can still leave a referral unaccepted.
+**What happens after a callback leads to a referral?** [Check the receiving team's task and booking together](referral-check/README.md). This separate FHIR R4 exercise uses fictional records. A booked appointment and an accepted task can even accompany a request to stop. [See why changing one field stops the handoff while the R4 validator still reports zero errors](referral-check/README.md#would-the-desk-catch-a-request-to-stop).
 
 ## Did missed calls fall because the phones were quieter?
 

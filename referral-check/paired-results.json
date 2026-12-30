@@ -1,0 +1,35 @@
+{
+  "validator": "7.0.11",
+  "validatorSHA256": "db028266d7aab261abd72b586aa24e9846600e67f5337439d04a1e2d312ba4ec",
+  "fhir": "4.0.1",
+  "terminologyServer": false,
+  "results": [
+    {
+      "case": "original",
+      "inputSHA256": "c0b099d4fc485fa4b0b472e4b4e23caf233335ca24b1f69d6c960440187f131a",
+      "r4Errors": 0,
+      "r4NarrativeWarnings": 33,
+      "deskExit": 0,
+      "deskResult": {
+        "passed": 2,
+        "review": 6
+      }
+    },
+    {
+      "case": "do-not-perform",
+      "inputSHA256": "ecea557c0825e5df8e1aa9182b221cbf59c1e5ba20bc7b3cc394a41f9e186115",
+      "r4Errors": 0,
+      "r4NarrativeWarnings": 33,
+      "deskExit": 2,
+      "deskResult": "inconclusive"
+    },
+    {
+      "case": "missing-status",
+      "inputSHA256": "da77512148210b731e0bffc4e210af3c9f7e18fae4cd19533b0e2e72919c7327",
+      "r4Errors": 1,
+      "r4NarrativeWarnings": 33,
+      "deskExit": 2,
+      "deskResult": "inconclusive"
+    }
+  ]
+}
