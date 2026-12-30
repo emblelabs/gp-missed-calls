@@ -1,0 +1,112 @@
+{
+  "schema": "emble-referral-review/1",
+  "fixtureSha256": "c0b099d4fc485fa4b0b472e4b4e23caf233335ca24b1f69d6c960440187f131a",
+  "context": "Synthetic R4 collection, declared complete by operator. No live system or identity verified.",
+  "records": 8,
+  "passed": 2,
+  "rows": [
+    {
+      "request": "ServiceRequest/r1",
+      "taskIds": [
+        "t1"
+      ],
+      "owner": "Organization/intake",
+      "bookedIds": [
+        "a1a"
+      ],
+      "issues": [],
+      "review": "none"
+    },
+    {
+      "request": "ServiceRequest/r2",
+      "taskIds": [
+        "t2"
+      ],
+      "owner": null,
+      "bookedIds": [
+        "a2a"
+      ],
+      "issues": [
+        "acceptance-unproven"
+      ],
+      "review": "referral coordinator"
+    },
+    {
+      "request": "ServiceRequest/r3",
+      "taskIds": [
+        "t3"
+      ],
+      "owner": "Organization/intake",
+      "bookedIds": [],
+      "issues": [
+        "no-booking"
+      ],
+      "review": "receiving desk"
+    },
+    {
+      "request": "ServiceRequest/r4",
+      "taskIds": [
+        "t4"
+      ],
+      "owner": "Organization/intake",
+      "bookedIds": [
+        "a4b"
+      ],
+      "issues": [],
+      "review": "none"
+    },
+    {
+      "request": "ServiceRequest/r5",
+      "taskIds": [
+        "t5"
+      ],
+      "owner": "Organization/intake",
+      "bookedIds": [
+        "a5a",
+        "a5b"
+      ],
+      "issues": [
+        "multiple-bookings"
+      ],
+      "review": "receiving desk"
+    },
+    {
+      "request": "ServiceRequest/r6",
+      "taskIds": [],
+      "owner": null,
+      "bookedIds": [],
+      "issues": [
+        "missing-task",
+        "no-booking"
+      ],
+      "review": "referral coordinator"
+    },
+    {
+      "request": "ServiceRequest/r7",
+      "taskIds": [
+        "t7"
+      ],
+      "owner": "Organization/intake",
+      "bookedIds": [],
+      "issues": [
+        "no-booking",
+        "unresolved-status"
+      ],
+      "review": "receiving desk"
+    },
+    {
+      "request": "ServiceRequest/r8",
+      "taskIds": [
+        "t8"
+      ],
+      "owner": null,
+      "bookedIds": [
+        "a8a"
+      ],
+      "issues": [
+        "subject-mismatch"
+      ],
+      "review": "integration lead"
+    }
+  ]
+}

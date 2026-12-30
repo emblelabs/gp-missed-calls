@@ -12,6 +12,8 @@ Did staff answer more of the calls that came in? At **776 of the 2,974 practices
 
 **Comparing monthly GP call handling quotes?** At the same 900 billed minutes, a busy second month can reverse which plan costs less. [Check two published UK plans against your monthly totals](phone-queue/monthly/README.md). The example uses fictional minutes, separate from the NHS figures.
 
+**What happens after a callback leads to a referral?** [Check the receiving team's task and booking together](referral-check/README.md). This separate FHIR R4 exercise uses fictional records. A named team and a booked appointment can still leave a referral unaccepted.
+
 ## Did missed calls fall because the phones were quieter?
 
 Thames Valley recorded 7,094 fewer missed calls in October. A reporting tool might credit most of the fall to lower call volume. Ask it to run the calculation in reverse. The same four counts now put the lower missed-call rate first.

@@ -1,0 +1,12 @@
+{
+  "name": "emble-referral-check",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.18.0 || >=24.2.0"
+  },
+  "dependencies": {
+    "@medplum/core": "5.3.1",
+    "@medplum/definitions": "5.3.1"
+  }
+}
