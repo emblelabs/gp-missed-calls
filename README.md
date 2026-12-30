@@ -12,7 +12,7 @@ Did staff answer more of the calls that came in? At **776 of the 2,974 practices
 
 **Comparing monthly GP call handling quotes?** At the same 900 billed minutes, a busy second month can reverse which plan costs less. [Check two published UK plans against your monthly totals](phone-queue/monthly/README.md). The example uses fictional minutes, separate from the NHS figures.
 
-**Connecting a phone queue to reception tasks across GP practices?** In a [test with Asterisk queue events and a HAPI FHIR R4 server](reception/README.md), two practices reused one local call ID. The importer received three successful replies but created just two tasks. [Check who owned the third call after the fix](reception/result.json).
+**Connecting a phone queue to reception tasks across GP practices?** In a [test with Asterisk queue events and a HAPI FHIR R4 server](reception/README.md), two practices reused one local call ID. The importer received three successful replies but created just two tasks. [Compare the tasks saved for each practice](reception/result.json) or [see the verified public run](https://github.com/emblelabs/gp-missed-calls/actions/runs/52730428100).
 
 **What happens after a callback leads to a referral?** [Check the receiving team's task and booking together](referral-check/README.md). This separate FHIR R4 exercise uses fictional records. A booked appointment and an accepted task can even accompany a request to stop. [See why changing one field stops the handoff while the R4 validator still reports zero errors](referral-check/README.md#would-the-desk-catch-a-request-to-stop).
 
