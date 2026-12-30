@@ -14,6 +14,8 @@ Did staff answer more of the calls that came in? At **776 of the 2,974 practices
 
 **What happens after a callback leads to a referral?** [Check the receiving team's task and booking together](referral-check/README.md). This separate FHIR R4 exercise uses fictional records. A booked appointment and an accepted task can even accompany a request to stop. [See why changing one field stops the handoff while the R4 validator still reports zero errors](referral-check/README.md#would-the-desk-catch-a-request-to-stop).
 
+**Who accepted the appointment?** In both [NHS GP Connect examples](https://orange.testlab.nhs.uk/swagger-v1-appointments.html), the patient and the location are marked as having accepted. [Compare those STU3 examples with the separate R4 handoff](gp-connect/README.md) before taking a referral off the review list.
+
 ## Did missed calls fall because the phones were quieter?
 
 Thames Valley recorded 7,094 fewer missed calls in October. A reporting tool might credit most of the fall to lower call volume. Ask it to run the calculation in reverse. The same four counts now put the lower missed-call rate first.

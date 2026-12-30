@@ -1,0 +1,18 @@
+{
+  "specification_sha256": "bb4051a4693c8b1f6287b2b67ee7fd04bd140fec620c1d69dae32d4304d7c112",
+  "synthetic_collection_sha256": "c0b099d4fc485fa4b0b472e4b4e23caf233335ca24b1f69d6c960440187f131a",
+  "desk_report_sha256": "34f8d055a931ad0cbbc73296f4a5667c021eb18909caa8fb9b71c1f6f2308313",
+  "gp_connect_stu3_request_examples": {
+    "booked_request_examples": 2,
+    "examples_with_accepted_Patient_and_Location": 2,
+    "Task_paths": 0,
+    "ServiceRequest_paths": 0
+  },
+  "separate_fictional_r4_export": {
+    "referrals": 8,
+    "booked_appointment_rows": 6,
+    "distinct_referrals_with_a_booking": 5,
+    "referrals_with_exactly_one_booking": 4,
+    "referrals_passing_the_saved_desk_check": 2
+  }
+}
