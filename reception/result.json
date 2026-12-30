@@ -1,0 +1,88 @@
+{
+  "server": "HAPI FHIR 9.0.0 / R4",
+  "fixture": {
+    "held": 0,
+    "answered": 1,
+    "duplicate_rows": 2
+  },
+  "local_id_only": {
+    "distinct_saved": 2,
+    "writes": [
+      {
+        "practice": "practice-a",
+        "call": "demo-001",
+        "http": 201,
+        "saved_owner": "practice-a",
+        "correct_owner": true
+      },
+      {
+        "practice": "practice-b",
+        "call": "demo-001",
+        "http": 200,
+        "saved_owner": "practice-a",
+        "correct_owner": false
+      },
+      {
+        "practice": "practice-a",
+        "call": "demo-003",
+        "http": 201,
+        "saved_owner": "practice-a",
+        "correct_owner": true
+      }
+    ]
+  },
+  "practice_and_local_id": {
+    "distinct_saved": 3,
+    "writes": [
+      {
+        "practice": "practice-a",
+        "call": "demo-001",
+        "http": 201,
+        "saved_owner": "practice-a",
+        "correct_owner": true
+      },
+      {
+        "practice": "practice-b",
+        "call": "demo-001",
+        "http": 201,
+        "saved_owner": "practice-b",
+        "correct_owner": true
+      },
+      {
+        "practice": "practice-a",
+        "call": "demo-003",
+        "http": 201,
+        "saved_owner": "practice-a",
+        "correct_owner": true
+      }
+    ]
+  },
+  "retry_after_acceptance": [
+    {
+      "practice": "practice-a",
+      "call": "demo-001",
+      "http": 200,
+      "same_record": true,
+      "saved_status": "requested"
+    },
+    {
+      "practice": "practice-b",
+      "call": "demo-001",
+      "http": 200,
+      "same_record": true,
+      "saved_status": "accepted"
+    },
+    {
+      "practice": "practice-a",
+      "call": "demo-003",
+      "http": 200,
+      "same_record": true,
+      "saved_status": "requested"
+    }
+  ],
+  "ambiguous_control": {
+    "prior_matches": 2,
+    "http": 412,
+    "unchanged_matches": 2
+  }
+}

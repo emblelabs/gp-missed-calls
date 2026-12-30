@@ -1,0 +1,62 @@
+name: Check missed calls against saved HAPI FHIR tasks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/reception.yml
+      - reception/**
+
+permissions: {}
+
+jobs:
+  reception:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    env:
+      HAPI: hapiproject/hapi@sha256:08afec00897a5813b165ff2e8b03ca075986493518bd7a279b9f7c0b89de152f
+      TZ: UTC
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Read this public revision without credentials
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          cd reception
+          /usr/bin/python3 -B -m unittest discover -v
+
+      - name: Copy the pinned server from an unstarted container
+        run: |
+          set -euo pipefail
+          cid=$(docker create --network none --platform linux/amd64 "$HAPI")
+          trap 'docker rm "$cid" >/dev/null' EXIT
+          docker cp "$cid:/app/main.war" "$RUNNER_TEMP/main.war"
+          echo "f79f6554b54bb28917d6b0f00396c6eb3f312de1d919c0966176b7fc22f226b5  $RUNNER_TEMP/main.war" | sha256sum --check
+
+      - name: Check both reception teams, acceptance and retry against the server
+        run: |
+          set -euo pipefail
+          cd reception
+          export PATH="$JAVA_HOME_21_X64/bin:$PATH"
+          java -version
+          /usr/bin/python3 -B replay.py "$RUNNER_TEMP/main.war" > "$RUNNER_TEMP/fresh.json"
+          diff -u result.json "$RUNNER_TEMP/fresh.json"
+          {
+            echo '## Three abandoned calls across two fictional practices'
+            echo "Test revision $GITHUB_SHA"
+            echo
+            echo 'A local call ID collided across practices. Including the practice kept all three tasks separate. One was accepted before the retry.'
+            echo
+            echo 'This checks serial task writes to HAPI FHIR R4 using invented Asterisk queue events. No practice system or person was contacted.'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/fresh.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
